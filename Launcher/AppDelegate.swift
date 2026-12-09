@@ -564,17 +564,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         icon?.isTemplate = true
         iconRunning?.isTemplate = true
 
+        // readPreferences stores the delay the first time it runs
+        let firstStart = prefs.object(forKey: "autoRaiseDelay") == nil
+
         readPreferences()
         syncLaunchAtLoginButton()
         sizePreferencesWindow()
         updateAccessibilityState()
         updateServiceState()
-
-        // With the menubar icon hidden there is nothing that shows the permission is
-        // missing, and AutoRaise would silently do nothing.
-        if (!menuBarItem.isVisible && !AXIsProcessTrusted()) {
-            requestAccessibility(self)
-        }
 
         let shortcut = shortcutView.shortcutValue
         shortcutView.associatedUserDefaultsKey = "HotKey"
@@ -620,6 +617,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         if (instances.count == 0) {
             if enableOnLaunch == NSControl.StateValue.on {
                 startService(self)
+            }
+            // AutoRaise starts silently, except the very first time and when the
+            // permission is missing, as it would do nothing without saying why.
+            if firstStart || !AXIsProcessTrusted() {
+                Preferences(self)
             }
         } else {
             stopAutoRaiseMessage(instances)
