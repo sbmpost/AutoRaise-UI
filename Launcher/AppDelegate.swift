@@ -88,6 +88,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var accessibilityGroup: NSView!
     var panes: [NSToolbarItem.Identifier: NSView] = [:]
     var paneContainer: NSView!
+    var accessibilityTimer: Timer?
+    var wasTrusted = true
     var autoRaiseService: Process = Process()
 
     var autoRaiseDelay : NSInteger = 0
@@ -145,6 +147,22 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let trusted = AXIsProcessTrusted()
         accessibilityGroup.isHidden = trusted
         enableSwitch.isEnabled = trusted
+
+        // Nothing tells us when the permission is granted, so keep looking while it
+        // is missing. AutoRaise has to start again to be able to use it.
+        if trusted {
+            accessibilityTimer?.invalidate()
+            accessibilityTimer = nil
+            if !wasTrusted && autoRaiseService.isRunning {
+                stopService(self)
+                startService(self)
+            }
+        } else if accessibilityTimer == nil {
+            accessibilityTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
+                self.updateAccessibilityState()
+            }
+        }
+        wasTrusted = trusted
         menuBarItem.button?.appearsDisabled = !trusted
         menuBarItem.button?.toolTip = trusted ? nil :
             "AutoRaise has no accessibility permission and can not raise or focus anything"
