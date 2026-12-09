@@ -3,4 +3,7 @@ AutoRaise
 AutoRaise.xcodeproj/project.xcworkspace/xcuserdata/
 .DS_Store
 AutoRaise.xcodeproj/xcuserdata/
-Pods/
+Pods/Pods.xcodeproj/xcuserdata/
+AutoRaise.xcworkspace/xcuserdata/
+x86_app
+arm_app

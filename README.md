@@ -11,24 +11,13 @@ The **AutoRaise** binary is written and maintained by Stefan Post at https://git
 
 While AutoRaise is concerned with GUI window and mouse behaviour, as a command line application it lacks a GUI itself.
 
-Here's where the **Launcher** app bundle comes into play: a menubar application that allows to control and configure the AutoRaise binary. A mouse click on it's menubar icon will start/stop AutoRaise, preferences can be configured from it's context menu and will be saved between sessions.
- 
- 
-<p align="center">
-<img src="/Launcher/Menu.png" alt="alt text" width="60%" height="60%">
-
-<img src="/Launcher/Prefs.png" alt="alt text" width="75%" height="75%">
-</p>
+Here's where the **Launcher** app bundle comes into play: a menubar application that allows to control and configure the AutoRaise binary. A mouse click on it's menubar icon opens the preferences, where AutoRaise can be enabled/disabled, configured and quit. Preferences will be saved between sessions. A right click on the icon is a shortcut to start/stop AutoRaise.
 
 Please note that this project does not alter the upstream AutoRaise code, it merely wraps an app bundle around it for convenience.
 
 ## Installing
 
-There is no installer or pre-built binary being distributed via Github but AutoRaise & Launcher binaries can be installed via [MacPorts](https://www.macports.org):
-
-`sudo port install AutoRaise`
-
-This installs the menubar app bundle (which includes a copy of the upstream AutoRaise cli binary) into your Applications folder and symlinks the cli into the Path, usually into `/opt/local/bin`
+Download the latest `AutoRaise.dmg` from https://github.com/sbmpost/AutoRaise/releases/latest, open it and drag AutoRaise.app into your Applications folder. The app bundle includes a copy of the AutoRaise cli binary. macOS 12 or later is required.
 
 ## Building from source
 
@@ -44,7 +33,7 @@ To install copy AutoRaise.app into the `/Applications` folder and/or the AutoRai
 
 ## Running & Configuring
 
-Open AutoRaise.app and click on the menubar icon to enable/disable AutoRaise with default settings. Preferences are saved between sessions in the default `~/Library/Preferences` folder.
-On first launch you should be prompted to grant access for AutoRaise in _System Preferences > Security & Privacy > Privacy > Accessibility_.
+Open AutoRaise.app, click on the menubar icon and use the AutoRaise switch (or right click the icon) to enable/disable AutoRaise with default settings. If you hide the menubar icon, open AutoRaise.app again to get back to the preferences. Preferences are saved between sessions in the default `~/Library/Preferences` folder.
+On first launch the preferences open with a button to grant access for AutoRaise in _System Settings > Privacy & Security > Accessibility_. If AutoRaise is enabled there already but the preferences keep asking, remove it from that list **completely** (clicking the minus) and grant access again. This happens when the entry belongs to another build of AutoRaise.
 
 More options to run and configure AutoRaise are explained in the upstream project's Readme.
