@@ -1017,8 +1017,14 @@ extension AppDelegate: NSToolbarDelegate {
 
     func buildGeneralPane() -> NSView {
         let grant = NSButton(title: "Grant…", target: self, action: #selector(requestAccessibility(_:)))
-        accessibilityGroup = group([row([label("AutoRaise has no accessibility permission",
-            hint: "Without it AutoRaise can not raise or focus anything"), spacer(), grant])])
+        let missing = NSStackView(views: [
+            NSTextField(labelWithString: "AutoRaise has no accessibility permission"),
+            hintLabel("Without it AutoRaise can not raise or focus anything"),
+            hintLabel("Enabled already? Remove AutoRaise from that list and add it again")])
+        missing.orientation = .vertical
+        missing.alignment = .leading
+        missing.spacing = 2
+        accessibilityGroup = group([row([missing, spacer(), grant])])
 
         enableSwitch = NSSwitch()
         enableSwitch.target = self

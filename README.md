@@ -34,6 +34,6 @@ To install copy AutoRaise.app into the `/Applications` folder and/or the AutoRai
 ## Running & Configuring
 
 Open AutoRaise.app, click on the menubar icon and use the AutoRaise switch (or right click the icon) to enable/disable AutoRaise with default settings. If you hide the menubar icon, open AutoRaise.app again to get back to the preferences. Preferences are saved between sessions in the default `~/Library/Preferences` folder.
-On first launch you should be prompted to grant access for AutoRaise in _System Preferences > Security & Privacy > Privacy > Accessibility_.
+On first launch the preferences open with a button to grant access for AutoRaise in _System Settings > Privacy & Security > Accessibility_. If AutoRaise is enabled there already but the preferences keep asking, remove it from that list **completely** (clicking the minus) and grant access again. This happens when the entry belongs to another build of AutoRaise.
 
 More options to run and configure AutoRaise are explained in the upstream project's Readme.
