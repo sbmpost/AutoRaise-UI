@@ -622,7 +622,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 startService(self)
             }
         } else {
-            stopAutoRaiseMessage()
+            stopAutoRaiseMessage(instances)
         }
     }
 
@@ -642,14 +642,29 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
 
-    func stopAutoRaiseMessage() {
+    func stopAutoRaiseMessage(_ instances: [NSRunningApplication]) {
         let alert = NSAlert()
         alert.messageText = "Another AutoRaise instance is already running"
-        alert.informativeText = "Please stop the other instance first"
-        alert.addButton(withTitle: "Exit")
+        alert.informativeText = "Only one instance can run at a time"
+        alert.addButton(withTitle: "Stop other instance")
+        alert.addButton(withTitle: "Cancel")
         NSApp.activate(ignoringOtherApps: true)
-        alert.runModal()
-        NSRunningApplication.current.terminate()
+        if alert.runModal() != .alertFirstButtonReturn {
+            NSRunningApplication.current.terminate()
+            return
+        }
+
+        // ask nicely first, so that a menubar app gets to stop its own AutoRaise
+        for instance in instances { instance.terminate() }
+        let deadline = Date(timeIntervalSinceNow: 2)
+        while instances.contains(where: { !$0.isTerminated }) && Date() < deadline {
+            RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.1))
+        }
+        for instance in instances where !instance.isTerminated { instance.forceTerminate() }
+
+        if enableOnLaunch == NSControl.StateValue.on {
+            startService(self)
+        }
     }
 
     @objc func Preferences(_ sender: AnyObject){
