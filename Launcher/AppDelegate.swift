@@ -998,7 +998,7 @@ extension AppDelegate: NSToolbarDelegate {
         enableSwitch.action = #selector(enableSwitchClicked(_:))
         let title = NSTextField(labelWithString: "AutoRaise")
         title.font = NSFont.boldSystemFont(ofSize: NSFont.systemFontSize)
-        let enable = NSStackView(views: [title, hintLabel("Raise and focus the window under the mouse pointer")])
+        let enable = NSStackView(views: [title, hintLabel("Raise and/or focus the window under the mouse pointer")])
         enable.orientation = .vertical
         enable.alignment = .leading
         enable.spacing = 2
