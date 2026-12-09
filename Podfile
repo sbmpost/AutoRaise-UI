@@ -10,3 +10,12 @@ target 'AutoRaise' do
   # Pods for AutoRaise
   pod 'MASShortcut'
 end
+
+# MASShortcut asks for 10.13, which recent Xcode versions refuse to build for
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '12.0'
+    end
+  end
+end
